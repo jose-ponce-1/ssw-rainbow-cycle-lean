@@ -1,0 +1,42 @@
+name: Formal Lean 4 & Python Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Lean 4 (elan) & build with Mathlib cache
+        uses: leanprover/lean-action@v1
+        with:
+          build: true
+
+      - name: Audit axioms on Solution
+        run: |
+          OUT=$(lake env lean --stdin <<'EOF'
+          import Solution
+          #print axioms SandsSauerWoodrow.sands_sauer_woodrow.variants.rainbow_cycle
+          EOF
+          )
+          echo "$OUT"
+          if echo "$OUT" | grep -E "sorryAx|ofReduceBool|trustCompiler"; then
+            echo "Disallowed axiom detected!"
+            exit 1
+          fi
+
+      - name: Run independent Python verifier
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          python -m pip install --upgrade pip
+          pip install ortools
+          python scripts/verify_counterexample.py

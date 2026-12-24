@@ -1,0 +1,147 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Refutation of DeVos's Rainbow Directed Cycle Question (Sands–Sauer–Woodrow Variant) in Lean 4"
+  description: >-
+    A Lean 4 (v4.36.0) kernel-verified refutation of Matt DeVos's open rainbow-cycle question
+    formalized as SandsSauerWoodrow.sands_sauer_woodrow.variants.rainbow_cycle in
+    google-deepmind/formal-conjectures (FormalConjectures/Other/SandsSauerWoodrow.lean).
+    An explicit 6-vertex, 4-coloured tournament has zero rainbow directed cycles of every
+    length n + 3 >= 3 (lengths 3 and 4 verified directly in the Lean 4 kernel via decide;
+    lengths >= 5 ruled out by the pigeonhole principle Fintype.card_le_of_injective) and no
+    vertex reaching every other vertex by monochromatic directed paths (every v : Fin 6 fails
+    to reach v - 1). Zero sorry in Solution.lean (Challenge.lean deliberately holds the single
+    Comparator sorry placeholder), zero native_decide, and only standard Lean axioms
+    [propext, Classical.choice, Quot.sound]. The witness also refutes the dual in-path
+    formulation and is isomorphic to the second 6-vertex, 4-colour class noted in the
+    computational search of kbuehler17/ssw-four-colours-lean (PALOMAR-2026-12-21-000079),
+    whereas the Galeana-Sánchez & Rojas-Monroy (2004) class formalized there contains a
+    rainbow directed 4-cycle.
+  authors:
+    - "Jose Antonio Ponce Cerón"
+  responsible_maintainers:
+    - "Jose Antonio Ponce Cerón"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C20", "05C15"]
+
+sources:
+  - title: "On monochromatic paths in edge-coloured digraphs"
+    authors:
+      - "B. Sands"
+      - "N. Sauer"
+      - "R. Woodrow"
+    id: "https://doi.org/10.1016/0095-8956(82)90047-8"
+    type: "paper"
+    location: "J. Combin. Theory Ser. B 33 (1982), 271–275"
+    relationship: "background"
+    note: >-
+      Foundational theorem proving monochromatic reachability for 2-coloured finite tournaments
+      and posing the 3-colour rainbow-triangle problem.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "A counterexample to a conjecture on edge-coloured tournaments"
+    authors:
+      - "Hortensia Galeana-Sánchez"
+      - "Rocío Rojas-Monroy"
+    id: "https://doi.org/10.1016/j.disc.2003.11.015"
+    type: "paper"
+    location: "Discrete Mathematics 282 (2004), 275–276"
+    relationship: "background"
+    note: >-
+      Constructs a 6-vertex, 4-coloured tournament with no rainbow directed triangle and no
+      monochromatic sink/source. The reconstruction formalized as FourColours.G in
+      FormalConjectures/Other/SandsSauerWoodrow.lean contains a rainbow directed 4-cycle
+      (0, 1, 2, 5) with colours (0, 1, 3, 2) and thus does not refute DeVos's stronger
+      rainbow-cycle question.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Monochromatic reachability or rainbow triangles (Open Problem Garden)"
+    contributors:
+      - name: "Matt DeVos"
+        role: "problem proposer"
+    id: "https://www.openproblemgarden.org/op/monochromatic_reachability_vs_rainbow_triangles"
+    type: "other"
+    location: "Second question (DeVos's rainbow directed cycle question)"
+    relationship: "refutes"
+    note: >-
+      Poses the question whether forbidding all rainbow directed cycles of every length in an
+      edge-coloured finite tournament guarantees a monochromatic source/sink for any number of
+      colours. Refuted unconditionally here by a 6-vertex, 4-colour tournament.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/e67fd72/FormalConjectures/Other/SandsSauerWoodrow.lean"
+    relationship: "builds-on"
+    note: >-
+      Matches Digraph.IsTournament and SandsSauerWoodrow.MonoReachable verbatim and refutes
+      the exact open statement SandsSauerWoodrow.sands_sauer_woodrow.variants.rainbow_cycle
+      (negated following the same convention as sands_sauer_woodrow.variants.four_colours).
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000079"
+    relationship: "independent"
+    note: >-
+      Formalizes the 4-colour rainbow-triangle refutation (sands_sauer_woodrow.variants.four_colours)
+      using the Galeana-Sánchez & Rojas-Monroy witness (which has a rainbow 4-cycle). Our CP-SAT
+      witness is isomorphic to the second 6-vertex, 4-colour isomorphism class noted in that
+      repository's computational classification, and this submission establishes and formally
+      proves in Lean 4 that it avoids all rainbow directed cycles of every length, refuting
+      sands_sauer_woodrow.variants.rainbow_cycle.
+
+status:
+  scope: >-
+    Complete unconditional refutation of SandsSauerWoodrow.sands_sauer_woodrow.variants.rainbow_cycle
+    in Lean 4 (v4.36.0). The three-colour Sands–Sauer–Woodrow conjecture
+    (SandsSauerWoodrow.sands_sauer_woodrow) remains open and is not claimed here. Separate
+    Python/CP-SAT minimality checks (no counterexample at n = 5 for k <= 5 or at n = 6 for
+    k = 3) are computational evidence in scripts/verify_counterexample.py and are not part of
+    the Lean theorem submitted to Comparator.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "SandsSauerWoodrow.sands_sauer_woodrow.variants.rainbow_cycle"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    None relative to FormalConjectures/Other/SandsSauerWoodrow.lean: the theorem proves the
+    exact negation of the open question statement using verbatim definitions of
+    Digraph.IsTournament and SandsSauerWoodrow.MonoReachable, matching the negation convention
+    of sands_sauer_woodrow.variants.four_colours in the same upstream file. The witness also
+    refutes the dual in-path formulation under arc reversal.
+
+alignment:
+  namespace: "SandsSauerWoodrow"
+  statements:
+    - source: "DeVos's rainbow directed cycle question (Open Problem Garden; FormalConjectures/Other/SandsSauerWoodrow.lean)"
+      lean: "SandsSauerWoodrow.sands_sauer_woodrow.variants.rainbow_cycle"
+      module: "Solution"
+      status: "proved"
+      note: "Exact negated refutation proved in Solution.lean via an explicit 6-vertex, 4-colour tournament."
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google Antigravity"
+      tool_setup: >-
+        Google AI Pro (Gemini / Antigravity multi-agent workflow with isolated Blind
+        Mathematical Referee subagent audit), OR-Tools CP-SAT witness discovery, independent
+        Python verification, and Lean 4 v4.36.0 + Mathlib v4.36.0 kernel verification. Full
+        Leiden Declaration 2026 disclosure is provided in AI_DISCLOSURE.md.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Jose Antonio Ponce Cerón"
+  notes: >-
+    Self-assessed (not external human peer review). Passed isolated AI Blind Mathematical
+    Referee audit (VERDICT: PASS, OPEN_OBJECTIONS: 0) with pp.all definitional comparison
+    against upstream FormalConjectures, pure Lean 4 kernel build and #print axioms audit
+    ([propext, Classical.choice, Quot.sound], zero sorryAx, zero native_decide), independent
+    Python verification, and citation checks.

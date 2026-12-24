@@ -1,0 +1,6 @@
+.lake/
+build/
+__pycache__/
+*.pyc
+.pytest_cache/
+scripts/results.json

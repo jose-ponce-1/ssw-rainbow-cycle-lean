@@ -35,13 +35,15 @@ sources:
     type: "original-proof"
     relationship: "other"
     note: >-
-      Original Lean 4 (v4.36.0) refutation first presented here: an explicit 6-vertex,
-      4-coloured tournament has no rainbow directed cycle of any length and no
+      Lean 4 (v4.36.0) refutation established and formalized in this repository: an explicit
+      6-vertex, 4-coloured tournament has no rainbow directed cycle of any length and no
       monochromatic source, refuting SandsSauerWoodrow.sands_sauer_woodrow.variants.rainbow_cycle.
       As disclosed in README.md and AI_DISCLOSURE.md, the witness is isomorphic to the
       second 6-vertex, 4-colour isomorphism class found for the weaker rainbow-triangle
-      variant in kbuehler17/ssw-four-colours-lean, which had not previously been shown or
-      formalized to avoid all rainbow directed cycles and refute DeVos's question.
+      variant in kbuehler17/ssw-four-colours-lean. This repository establishes and formally
+      proves the no-rainbow-directed-cycle property for this witness class; as of 2026-12-24
+      the question remained open in google-deepmind/formal-conjectures and had no Palomar
+      Registry entry, while broader priority in the mathematical literature is unknown.
   - title: "On monochromatic paths in edge-coloured digraphs"
     authors:
       - "B. Sands"
@@ -98,9 +100,10 @@ related_formalizations:
       Formalizes the 4-colour rainbow-triangle refutation (sands_sauer_woodrow.variants.four_colours)
       using the Galeana-Sánchez & Rojas-Monroy witness (which has a rainbow 4-cycle). Our CP-SAT
       witness is isomorphic to the second 6-vertex, 4-colour isomorphism class noted in that
-      repository's computational classification, and this submission establishes and formally
-      proves in Lean 4 that it avoids all rainbow directed cycles of every length, refuting
-      sands_sauer_woodrow.variants.rainbow_cycle.
+      repository's computational classification. This repository establishes and formally
+      proves in Lean 4 that this class avoids all rainbow directed cycles of every length,
+      refuting sands_sauer_woodrow.variants.rainbow_cycle; broader priority in the
+      mathematical literature for observing this property is unknown.
 
 status:
   scope: >-

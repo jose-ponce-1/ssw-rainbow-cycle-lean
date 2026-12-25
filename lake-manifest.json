@@ -91,6 +91,6 @@
    "inputRev": "v4.36.0",
    "inherited": true,
    "configFile": "lakefile.toml"}],
- "name": "lean_verifier",
+ "name": "SSWRainbowCycle",
  "lakeDir": ".lake",
  "fixedToolchain": false}

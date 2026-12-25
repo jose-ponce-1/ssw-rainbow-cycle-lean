@@ -29,6 +29,19 @@ classification:
   msc2020: ["05C20", "05C15"]
 
 sources:
+  - title: "Explicit 6-vertex, 4-coloured tournament refuting DeVos's rainbow directed cycle question"
+    authors:
+      - "Jose Antonio Ponce Cerón"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Original Lean 4 (v4.36.0) refutation first presented here: an explicit 6-vertex,
+      4-coloured tournament has no rainbow directed cycle of any length and no
+      monochromatic source, refuting SandsSauerWoodrow.sands_sauer_woodrow.variants.rainbow_cycle.
+      As disclosed in README.md and AI_DISCLOSURE.md, the witness is isomorphic to the
+      second 6-vertex, 4-colour isomorphism class found for the weaker rainbow-triangle
+      variant in kbuehler17/ssw-four-colours-lean, which had not previously been shown or
+      formalized to avoid all rainbow directed cycles and refute DeVos's question.
   - title: "On monochromatic paths in edge-coloured digraphs"
     authors:
       - "B. Sands"
@@ -66,7 +79,7 @@ sources:
     id: "https://www.openproblemgarden.org/op/monochromatic_reachability_vs_rainbow_triangles"
     type: "other"
     location: "Second question (DeVos's rainbow directed cycle question)"
-    relationship: "refutes"
+    relationship: "other"
     note: >-
       Poses the question whether forbidding all rainbow directed cycles of every length in an
       edge-coloured finite tournament guarantees a monochromatic source/sink for any number of
